@@ -1,0 +1,6 @@
+services:
+  analysis:
+    build: .
+    volumes:
+      - ./tweets:/app/tweets:ro
+      - ./results:/app/results
