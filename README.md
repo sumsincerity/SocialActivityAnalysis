@@ -62,3 +62,22 @@ components.unpersist()
 ```
 
 У A, B и C будет одна метка, у D — другая. Направление стрелок в цепочке A → B ← C допускает общую компоненту. Выйти из оболочки можно командой `exit()`.
+
+## Вариант 3 по RDD и SparkSQL
+
+[Скрипт](variant3/variant3_pyspark.py) ищет авторов, у которых ровно `N` процентов твитов получили минимум `M` ответов. После расчёта программа сверяет оба счётчика и признак отбора по каждому автору.
+
+Учебный запуск на четырёх твитах Пети.
+
+```bash
+docker compose run --build --rm variant3
+```
+
+Для полного запуска используйте CSV из каталога `tweets`.
+
+```bash
+DATA_DIR=./tweets CSV_FILE=ira_tweets_csv_hashed.csv N=50 M=3 \
+  docker compose run --build --rm variant3
+```
+
+Для сжатого дампа укажите `CSV_FILE=ira_tweets_csv_hashed.csv.gz`.

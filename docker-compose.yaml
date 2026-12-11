@@ -4,3 +4,14 @@ services:
     volumes:
       - ./tweets:/app/tweets:ro
       - ./results:/app/results
+
+  variant3:
+    build: ./variant3
+    volumes:
+      - type: bind
+        source: "${DATA_DIR:-./variant3/data}/${CSV_FILE:-petya.csv}"
+        target: "/data/${CSV_FILE:-petya.csv}"
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["--input", "/data/${CSV_FILE:-petya.csv}", "--n", "${N:-50}", "--m", "${M:-3}"]
