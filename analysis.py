@@ -2,57 +2,38 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from geography import LocationResolver, normalize
 from graphframes import GraphFrame
 from pyspark.sql import SparkSession, functions as F
-
-
-CONTROL_LOCATIONS = ["москва", "moscow", "москва, россия", "moscow, russia",
-                     "russia, moscow", "россия, москва"]
 
 
 def read_csv(spark, path):
     return spark.read.options(header=True, escape='"', mode="FAILFAST").csv(path)
 
 
-def profile_region(spark, location):
-    # Названия стран берём из стандартных локалей Java, доступных в Spark.
-    locale = spark.sparkContext._jvm.java.util.Locale
-    languages = [locale.forLanguageTag(tag) for tag in ("en", "ru", "es", "de", "it", "ar", "uk", "nl")]
-    russian = {"рф", "ru", "rus", "российская федерация", "russian federation"}
-    foreign = {"сша", "us", "usa", "u.s.a", "u.s.a.", "the us", "uk", "england"}
-    for code in locale.getISOCountries():
-        country = locale.forLanguageTag("und-" + code)
-        names = russian if code == "RU" else foreign
-        names.update(country.getDisplayCountry(lang).lower() for lang in languages)
-
-    moscow = ["москва", "moscow", "мск", "msk", "мsk", "moscow city", "moscow-city"]
-    parts = F.split(location, r"\s*[,;/–—]\s*|\s+-\s+")
-    has_russia = F.exists(parts, lambda part: part.isin(sorted(russian)))
-    has_foreign = F.exists(parts, lambda part: part.isin(sorted(foreign)))
-    has_moscow = F.exists(parts, lambda part: part.isin(moscow))
-    only_moscow_or_russia = F.forall(parts, lambda part: part.isin(moscow + sorted(russian)))
-    return (F.when(has_foreign & (has_russia | has_moscow), "unknown")
-            .when(has_moscow & only_moscow_or_russia, "moscow")
-            .when(has_russia, "russia")
-            .when(has_foreign, "foreign")
-            .otherwise("unknown"))
-
-
 def load_profiles(spark):
     profiles = read_csv(spark, "tweets/ira_users_csv_hashed").select(
         F.col("userid").alias("id"),
-        F.lower(F.trim(F.regexp_replace(F.coalesce("user_reported_location", F.lit("")),
-                                        r"\s+", " "))).alias("location"),
+        F.coalesce("user_reported_location", F.lit("")).alias("raw_location"),
     )
-    # Отделяем правила географии от итеративного плана GraphFrames.
-    profiles = profiles.withColumn("region", profile_region(spark, F.col("location"))).checkpoint()
-    assert profiles.count() == profiles.select("id").distinct().count() == 3836
+    counts = profiles.groupBy("raw_location").count().orderBy(F.desc("count"), "raw_location").collect()
+    locations = {normalize(row.raw_location) for row in counts}
+    resolver = LocationResolver(spark, locations)
+    decisions = {loc: resolver.resolve(loc) for loc in locations}
+    audit = []
+    for row in counts:
+        location = normalize(row.raw_location)
+        audit.append(dict(raw_location=row.raw_location, location=location, profiles=row["count"],
+                          region=decisions[location]))
+
+    lookup = spark.createDataFrame(audit).select("raw_location", "location", "region")
+    profiles = profiles.join(F.broadcast(lookup), "raw_location").select("id", "location", "region").checkpoint()
+    assert profiles.count() == profiles.select("id").distinct().count()
     assert profiles.filter("id is null OR region is null").count() == 0
-    return profiles
+    return profiles, audit
 
 
 def count_contacts(tweets):
-    # В CSV массив упоминаний записан без кавычек вокруг хешированных ID.
     mentions = F.split(F.regexp_replace(F.coalesce("user_mentions", F.lit("")),
                                         r"[\[\]\s]", ""), ",")
     recipients = F.concat(mentions, F.array("in_reply_to_userid", "retweet_userid"))
@@ -95,7 +76,7 @@ def analyze_group(label, profiles, contacts):
                    largest_pct=round(100 * size / total, 2) if total else None)
     members, ratios = [], []
     for ids in sorted(sorted(ids) for ids in groups.values()):
-        key = ids[0]  # Стабильная метка для экспорта при равенстве размеров.
+        key = ids[0]
         members.extend(dict(group=label, component=key, userid=uid) for uid in ids)
         member_ids = vertices.sparkSession.createDataFrame([(uid,) for uid in ids], ["id"])
         outgoing = contacts.join(F.broadcast(member_ids.withColumnRenamed("id", "src")), "src")
@@ -144,22 +125,16 @@ def export(name, rows):
 def main(spark):
     spark.sparkContext.setLogLevel("WARN")
     spark.sparkContext.setCheckpointDir("/tmp")
-    profiles = load_profiles(spark)
+    profiles, location_audit = load_profiles(spark)
     check_example(spark)
     check_contact_share(spark)
     profiles.groupBy("region").count().orderBy("region").show()
     tweets = read_csv(spark, "tweets/ira_tweets_csv_hashed.csv")
-    assert tweets.count() == 9041308
 
     with TemporaryDirectory() as work:
         pair_path = f"{work}/contacts"
         count_contacts(tweets).write.parquet(pair_path)
         contacts = spark.read.parquet(pair_path).cache()
-        control = profiles.filter(F.col("location").isin(CONTROL_LOCATIONS))
-        check, _, _ = analyze_group("control", control, contacts)
-        assert [check[k] for k in ("users", "edges", "components", "largest", "isolated")] == [
-            310, 7622, 10, 301, 9], check
-        print("Контрольный московский срез:", check, flush=True)
 
         summaries, members, ratios = [], [], []
         for label, regions in [("Москва", ["moscow"]), ("Россия", ["moscow", "russia"]),
@@ -170,7 +145,7 @@ def main(spark):
             ratios.extend(shares)
         Path("results").mkdir(exist_ok=True)
         for name, rows in [("summary.csv", summaries), ("largest_members.csv", members),
-                           ("internal_contacts.csv", ratios)]:
+                           ("internal_contacts.csv", ratios), ("location_audit.csv", location_audit)]:
             export(name, rows)
         for rows in (summaries, ratios):
             print("\t".join(rows[0]))

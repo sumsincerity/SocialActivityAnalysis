@@ -1,0 +1,634 @@
+raw_location,location,profiles,region
+,,672,unknown
+USA,usa,670,foreign
+Estados Unidos,estados unidos,227,foreign
+Москва,москва,206,moscow
+United States,united states,118,foreign
+Atlanta,atlanta,73,foreign
+Санкт-Петербург,санкт-петербург,66,russia
+US,us,65,foreign
+Питер,питер,62,russia
+Россия,россия,55,russia
+Moscow,moscow,48,moscow
+"New York, USA","new york, usa",42,foreign
+МSK,мsk,38,moscow
+Новосибирск,новосибирск,38,russia
+"Москва, Россия","москва, россия",37,moscow
+Новгород,новгород,36,russia
+NY,ny,33,foreign
+Омск,омск,31,russia
+Germany,germany,30,foreign
+LA,la,29,foreign
+Boston,boston,24,foreign
+New York,new york,19,foreign
+"New York, NY","new york, ny",18,foreign
+"Санкт-Петербург, Россия","санкт-петербург, россия",18,russia
+Чебоксары,чебоксары,17,russia
+"Atlanta, GA","atlanta, ga",16,foreign
+Los Angeles,los angeles,16,foreign
+Russia,russia,16,russia
+سوريا,سوريا,16,foreign
+Syria,syria,15,foreign
+Chicago,chicago,12,foreign
+Казань,казань,12,russia
+"Moscow, Russia","moscow, russia",11,moscow
+Екатеринбург,екатеринбург,11,russia
+СПБ,спб,11,russia
+France,france,10,foreign
+Philadelphia,philadelphia,10,foreign
+"Washington, DC","washington, dc",10,foreign
+СПб,спб,10,russia
+دمشق,دمشق,10,foreign
+SPB,spb,9,russia
+"Chicago, IL","chicago, il",8,foreign
+Phoenix,phoenix,8,foreign
+spb,spb,8,russia
+Волгоград,волгоград,8,russia
+Нижний Новгород,нижний новгород,8,russia
+Arizona,arizona,7,foreign
+Egypt,egypt,7,foreign
+España,españa,7,foreign
+"Houston, TX","houston, tx",7,foreign
+"Miami, FL","miami, fl",7,foreign
+"Texas, USA","texas, usa",7,foreign
+Киев,киев,7,foreign
+Петербург,петербург,7,russia
+Тверь,тверь,7,russia
+London,london,6,foreign
+"Los Angeles, CA","los angeles, ca",6,foreign
+New York City,new york city,6,foreign
+New-York,new-york,6,foreign
+Ростов,ростов,6,russia
+"Baltimore, MD","baltimore, md",5,foreign
+Dallas,dallas,5,foreign
+Jacksonville,jacksonville,5,foreign
+Portland,portland,5,foreign
+Washington,washington,5,foreign
+"Washington, D.C.","washington, d.c.",5,foreign
+Вологда,вологда,5,russia
+Псков,псков,5,russia
+Сочи,сочи,5,russia
+America,america,4,unknown
+Birmingham,birmingham,4,foreign
+California,california,4,foreign
+"Cleveland, OH","cleveland, oh",4,foreign
+Colorado,colorado,4,foreign
+Detroit,detroit,4,foreign
+Houston,houston,4,foreign
+Italia,italia,4,foreign
+"London, England","london, england",4,foreign
+Miami,miami,4,foreign
+NYC,nyc,4,foreign
+Nashville,nashville,4,foreign
+New Jersey,new jersey,4,foreign
+Newcastle,newcastle,4,foreign
+"Saint Petersburg, Russia","saint petersburg, russia",4,russia
+San-Francisco,san-francisco,4,unknown
+msk,msk,4,moscow
+Брянск,брянск,4,russia
+Выборг,выборг,4,russia
+Калининград,калининград,4,russia
+Київ,київ,4,foreign
+Красноярск,красноярск,4,russia
+Липецк,липецк,4,russia
+МСК,мск,4,moscow
+Мурманск,мурманск,4,russia
+Пермь,пермь,4,russia
+Российская Федерация,российская федерация,4,russia
+Тула,тула,4,russia
+سورية,سورية,4,unknown
+AL,al,3,foreign
+Alaska,alaska,3,foreign
+Amman,amman,3,foreign
+"Baton Rouge, LA","baton rouge, la",3,foreign
+Beirut,beirut,3,foreign
+"Berlin, Deutschland","berlin, deutschland",3,foreign
+CA,ca,3,foreign
+"California, USA","california, usa",3,foreign
+Coventry,coventry,3,foreign
+Deutschland,deutschland,3,foreign
+"Dresden, Sachsen","dresden, sachsen",3,unknown
+Florida,florida,3,foreign
+Hollywood,hollywood,3,foreign
+"Kansas, USA","kansas, usa",3,foreign
+Madison,madison,3,foreign
+"Manhattan, NY","manhattan, ny",3,foreign
+NH,nh,3,foreign
+"New Orleans, LA","new orleans, la",3,foreign
+SF,sf,3,foreign
+St.Petersburg,st.petersburg,3,unknown
+Воронеж,воронеж,3,russia
+Киров,киров,3,russia
+Краснодар,краснодар,3,russia
+Москва ,москва,3,moscow
+Новосиб,новосиб,3,unknown
+"Новосибирск, Россия","новосибирск, россия",3,russia
+РФ,рф,3,russia
+Саратов,саратов,3,russia
+Симферополь,симферополь,3,foreign
+"Тула, Россия","тула, россия",3,russia
+омск,омск,3,russia
+россия,россия,3,russia
+ATL,atl,2,foreign
+Albuquerque,albuquerque,2,foreign
+Brooklyn,brooklyn,2,foreign
+"Brooklyn, NY","brooklyn, ny",2,foreign
+"Brussel, België","brussel, belgië",2,foreign
+"Columbia, SC","columbia, sc",2,foreign
+"Dallas, Texas","dallas, texas",2,foreign
+"Düsseldorf, Deutschland","düsseldorf, deutschland",2,foreign
+"Ekaterinburg, Russia","ekaterinburg, russia",2,russia
+"Frankfurt am Main, Deutschland","frankfurt am main, deutschland",2,foreign
+Georgia,georgia,2,foreign
+"Georgia, USA","georgia, usa",2,foreign
+"Hamburg, Deutschland","hamburg, deutschland",2,foreign
+ID,id,2,foreign
+Italy,italy,2,foreign
+Jackson,jackson,2,foreign
+"Kansas City, MO","kansas city, mo",2,foreign
+Kuwait,kuwait,2,foreign
+Louisville,louisville,2,foreign
+MN,mn,2,foreign
+MSK,msk,2,moscow
+Manchester,manchester,2,foreign
+"Memphis, TN","memphis, tn",2,foreign
+"Minneapolis, MN","minneapolis, mn",2,foreign
+Minnesota,minnesota,2,foreign
+Montana,montana,2,foreign
+NJ,nj,2,foreign
+"New Jersey, USA","new jersey, usa",2,foreign
+Ohio,ohio,2,foreign
+Orlando,orlando,2,foreign
+Ostin,ostin,2,foreign
+Pennsylvania,pennsylvania,2,foreign
+"Perm, Russia","perm, russia",2,russia
+"Philadelphia, PA","philadelphia, pa",2,foreign
+"Richmond, VA","richmond, va",2,foreign
+SPb,spb,2,russia
+"San Diego, CA","san diego, ca",2,foreign
+San Francisco,san francisco,2,foreign
+"St Louis, MO","st louis, mo",2,foreign
+United Kingdom,united kingdom,2,foreign
+Washington D.C,washington d.c,2,unknown
+Wonderland,wonderland,2,unknown
+ny,ny,2,foreign
+Архангельск,архангельск,2,russia
+Белгород,белгород,2,russia
+"Волгоград, Россия","волгоград, россия",2,russia
+Коломна,коломна,2,russia
+Кронштадт,кронштадт,2,russia
+Курск,курск,2,russia
+НН,нн,2,unknown
+Нижний,нижний,2,unknown
+"Омск, Россия","омск, россия",2,russia
+Петроград,петроград,2,russia
+Петрозаводск,петрозаводск,2,russia
+Россия ,россия,2,russia
+"Ростов-на-Дону, Россия","ростов-на-дону, россия",2,russia
+Севастополь,севастополь,2,foreign
+Серпухов,серпухов,2,russia
+"Сочи, Россия","сочи, россия",2,russia
+Тольятти,тольятти,2,russia
+"Тула, Тульская область","тула, тульская область",2,unknown
+Украина,украина,2,foreign
+Уфа,уфа,2,russia
+Хабаровск,хабаровск,2,russia
+Челябинск,челябинск,2,russia
+Ярославль,ярославль,2,russia
+москва,москва,2,moscow
+мск,мск,2,moscow
+питер,питер,2,russia
+спб,спб,2,russia
+العراق,العراق,2,foreign
+اللاذقية,اللاذقية,2,foreign
+حلب,حلب,2,foreign
+حماة,حماة,2,foreign
+حمص,حمص,2,foreign
+لبنان,لبنان,2,foreign
+	Austin,austin,1,foreign
+ Albuquerque,albuquerque,1,foreign
+" Bloomfield Hills, Michigan","bloomfield hills, michigan",1,foreign
+" East Aurora, New York","east aurora, new york",1,foreign
+ Kansas ,kansas,1,foreign
+ Mexico,mexico,1,foreign
+" Milford, Ohio","milford, ohio",1,foreign
+" Santa Barbara, California","santa barbara, california",1,foreign
+#РусскийМир,#русскиймир,1,unknown
+2148,2148,1,unknown
+AMERICA,america,1,unknown
+ARIZONA,arizona,1,foreign
+"ATL, GA","atl, ga",1,foreign
+AZ,az,1,foreign
+Adler,adler,1,russia
+"Albuquerque, NM","albuquerque, nm",1,foreign
+Aleppo,aleppo,1,foreign
+All Over Texas,all over texas,1,unknown
+Amerika,amerika,1,unknown
+"Arizona, USA","arizona, usa",1,foreign
+"Atlanta, Georgia","atlanta, georgia",1,foreign
+"Aurora, Illinois","aurora, illinois",1,foreign
+Austin,austin,1,foreign
+"Austin, TX","austin, tx",1,foreign
+Az-Zarqa,az-zarqa,1,foreign
+"Baldwinsville, New York","baldwinsville, new york",1,foreign
+Baltimore,baltimore,1,foreign
+Black America,black america,1,unknown
+"Boston, MA","boston, ma",1,foreign
+"Boston, USA","boston, usa",1,foreign
+"Bremen, Deutschland","bremen, deutschland",1,foreign
+Brkln,brkln,1,unknown
+"Bronx, NY","bronx, ny",1,foreign
+"Brookhaven, GA","brookhaven, ga",1,foreign
+"Brunswick, ME, USA","brunswick, me, usa",1,foreign
+Buffalo ,buffalo,1,foreign
+"Cairo, Egypt","cairo, egypt",1,foreign
+"Camden, NJ","camden, nj",1,foreign
+Ch,ch,1,foreign
+"Charleston, SC","charleston, sc",1,foreign
+Chelyaba,chelyaba,1,unknown
+"Chelyabinsk, Russia","chelyabinsk, russia",1,russia
+"Chester, PA","chester, pa",1,foreign
+Chicago ,chicago,1,foreign
+Cincinnati,cincinnati,1,foreign
+"Cincinnati, OH","cincinnati, oh",1,foreign
+"City of Cleveland, USA","city of cleveland, usa",1,foreign
+"City of Phoenix, Arizona","city of phoenix, arizona",1,foreign
+"City of San Antonio, TX","city of san antonio, tx",1,foreign
+Cleve,cleve,1,foreign
+"Columbus, Ohio","columbus, ohio",1,foreign
+Cosmopolitanism,cosmopolitanism,1,unknown
+"Crimea, Russia","crimea, russia",1,russia
+Cromwell,cromwell,1,unknown
+"Dallas, TX","dallas, tx",1,foreign
+Damascus,damascus,1,foreign
+"Delaware, USA","delaware, usa",1,foreign
+"Denver, CO","denver, co",1,foreign
+"Destin, Florida","destin, florida",1,foreign
+"Detroit, Michigan","detroit, michigan",1,foreign
+"Douglas, United States","douglas, united states",1,foreign
+"Downtown, Atlanta","downtown, atlanta",1,foreign
+"Druid Hills, GA","druid hills, ga",1,foreign
+"El Paso, Texas","el paso, texas",1,foreign
+"Eldorado at Santa Fe, NM, USA","eldorado at santa fe, nm, usa",1,foreign
+"Erfurt, Deutschland","erfurt, deutschland",1,foreign
+Fattyland,fattyland,1,unknown
+"Ferguson, MO","ferguson, mo",1,foreign
+"Flint, MI","flint, mi",1,foreign
+"Florida, USA","florida, usa",1,foreign
+"Fowler, California","fowler, california",1,foreign
+"Frankfurt am Main, Hessen","frankfurt am main, hessen",1,unknown
+"Garden City, NY","garden city, ny",1,foreign
+Greece,greece,1,foreign
+"Green village, OH, USA","green village, oh, usa",1,foreign
+Greensboro,greensboro,1,foreign
+"Grove City, Ohio","grove city, ohio",1,foreign
+"Guanica zona urbana, PR, USA","guanica zona urbana, pr, usa",1,foreign
+"Hessen, Deutschland","hessen, deutschland",1,foreign
+I AM A CITIZEN OF THE UNIVERSE,i am a citizen of the universe,1,unknown
+"INDIANAPOLIS, USA","indianapolis, usa",1,foreign
+Irkutsk,irkutsk,1,russia
+Islamic States of America,islamic states of america,1,unknown
+"Itala, Sicilia","itala, sicilia",1,unknown
+"Jackson, MS","jackson, ms",1,foreign
+Jersey,jersey,1,foreign
+"Johnson City, New York","johnson city, new york",1,foreign
+KN,kn,1,foreign
+Kansas,kansas,1,foreign
+"Kiel, Schleswig-Holstein","kiel, schleswig-holstein",1,unknown
+Krasnoyarsk,krasnoyarsk,1,russia
+"Krasnoyarsk, Russia","krasnoyarsk, russia",1,russia
+"Köln, Deutschland","köln, deutschland",1,foreign
+"La Junta, Colorado","la junta, colorado",1,foreign
+"Lafayette, LA","lafayette, la",1,foreign
+Las Vegas,las vegas,1,foreign
+Lebanon,lebanon,1,foreign
+Liberty City,liberty city,1,unknown
+Liverpool,liverpool,1,foreign
+"London, UK ","london, uk",1,foreign
+Los Alamos,los alamos,1,foreign
+Los Angeles ,los angeles,1,foreign
+"Los Gatos, California","los gatos, california",1,foreign
+Los-Angeles,los-angeles,1,unknown
+Louisiana,louisiana,1,foreign
+Love Town,love town,1,unknown
+Lyon,lyon,1,foreign
+MSK SAO,msk sao,1,unknown
+"Macon, GA","macon, ga",1,foreign
+"Magdeburg, Deutschland","magdeburg, deutschland",1,foreign
+Man,man,1,foreign
+"Manama, Bahrain","manama, bahrain",1,foreign
+Memphis,memphis,1,foreign
+Menisotta,menisotta,1,unknown
+Mesa,mesa,1,foreign
+"Miami, USA","miami, usa",1,foreign
+Michigan,michigan,1,foreign
+"Milano, Lombardia","milano, lombardia",1,unknown
+"Millville village, OH, USA","millville village, oh, usa",1,foreign
+"Milwaukee, WI","milwaukee, wi",1,foreign
+"Missouri, USA","missouri, usa",1,foreign
+Mn,mn,1,foreign
+"Mohnton, PA","mohnton, pa",1,foreign
+Montgomery,montgomery,1,foreign
+"Montgomery, Ohio","montgomery, ohio",1,foreign
+Moscow-City,moscow-city,1,moscow
+Msk,msk,1,moscow
+Murica,murica,1,unknown
+"Murmansk, Russia","murmansk, russia",1,russia
+"München, Bayern","münchen, bayern",1,unknown
+NM,nm,1,foreign
+NY City,ny city,1,unknown
+NYC ,nyc,1,foreign
+"Nebraska, USA","nebraska, usa",1,foreign
+Nevada,nevada,1,foreign
+New - York,new - york,1,foreign
+New Hampshire,new hampshire,1,foreign
+New Haven,new haven,1,foreign
+New Orlean,new orlean,1,unknown
+New Orleans,new orleans,1,foreign
+New York City ,new york city,1,foreign
+"Newark, NJ","newark, nj",1,foreign
+Newhustle,newhustle,1,unknown
+Newport,newport,1,foreign
+"Nizhniy Novgorod, Russia","nizhniy novgorod, russia",1,russia
+North Carolina,north carolina,1,foreign
+North Dakota,north dakota,1,foreign
+"North Port, FL","north port, fl",1,foreign
+OH,oh,1,foreign
+"Oakland, CA","oakland, ca",1,foreign
+"Ohio, USA","ohio, usa",1,foreign
+Oklahoma,oklahoma,1,foreign
+Oklahoma City,oklahoma city,1,foreign
+"Oklahoma, PA","oklahoma, pa",1,foreign
+"Oklahoma, USA","oklahoma, usa",1,foreign
+"Old Bridge, New Jersey","old bridge, new jersey",1,foreign
+Oliva Pizza & Pasta // Amman,oliva pizza & pasta // amman,1,unknown
+"Omsk, Russia","omsk, russia",1,russia
+"Orlando, FL","orlando, fl",1,foreign
+Paris,paris,1,foreign
+"Paris, France","paris, france",1,foreign
+Penza,penza,1,russia
+Philadelhia,philadelhia,1,unknown
+Philly,philly,1,foreign
+Pittsburgh,pittsburgh,1,foreign
+"Pittsburgh, PA","pittsburgh, pa",1,foreign
+"Pittsburgh, US","pittsburgh, us",1,foreign
+Poland,poland,1,foreign
+"Queens, NY","queens, ny",1,foreign
+"Raleigh, North Carolina","raleigh, north carolina",1,foreign
+"Rancho Rinconada, CA, USA","rancho rinconada, ca, usa",1,foreign
+"Redwood City, California","redwood city, california",1,foreign
+"Republic of Chechnya, Russia","republic of chechnya, russia",1,russia
+Rhode Island,rhode island,1,foreign
+Rhode island,rhode island,1,foreign
+Riverside,riverside,1,foreign
+"Rostock, Deutschland","rostock, deutschland",1,foreign
+"Rostov-na-Donu, Russia","rostov-na-donu, russia",1,russia
+"Russia, Moscow","russia, moscow",1,moscow
+Russian Empire,russian empire,1,unknown
+SPb♥○•°•☆,spb♥○•°•☆,1,unknown
+"Saarbrücken, Deutschland","saarbrücken, deutschland",1,foreign
+Saint Petersburg,saint petersburg,1,unknown
+Saint-P,saint-p,1,unknown
+Saint-P.,saint-p.,1,unknown
+Saint-Peterburg,saint-peterburg,1,unknown
+"Salem, Massachusetts","salem, massachusetts",1,foreign
+Salt Lake City,salt lake city,1,foreign
+San Diego,san diego,1,foreign
+"San Diego, United States","san diego, united states",1,foreign
+"San Francisco, CA","san francisco, ca",1,foreign
+Santa Monica,santa monica,1,foreign
+Seattle ,seattle,1,foreign
+"Seattle, WA","seattle, wa",1,foreign
+"South Carolina, USA","south carolina, usa",1,foreign
+St-P,st-p,1,unknown
+St-Petersburg,st-petersburg,1,unknown
+St. Petersburg,st. petersburg,1,unknown
+St.P.,st.p.,1,unknown
+StLouis,stlouis,1,unknown
+"Stanwood city, WA, USA","stanwood city, wa, usa",1,foreign
+"Stavropol, Russia","stavropol, russia",1,russia
+"Stonewall, TX","stonewall, tx",1,foreign
+"Stuttgart, Deutschland","stuttgart, deutschland",1,foreign
+THE US,the us,1,foreign
+TN,tn,1,foreign
+Tallahassee,tallahassee,1,foreign
+"Tennessee, USA","tennessee, usa",1,foreign
+Texas,texas,1,foreign
+The Big Apple,the big apple,1,foreign
+Tomsk,tomsk,1,russia
+"Troy, Alabama","troy, alabama",1,foreign
+U.S.A,u.s.a,1,foreign
+UC Davis,uc davis,1,unknown
+UK,uk,1,foreign
+"USA, Atlanta","usa, atlanta",1,foreign
+"USA, FL","usa, fl",1,foreign
+"Ufa, Russia","ufa, russia",1,russia
+Universe,universe,1,unknown
+Usa,usa,1,foreign
+Utah,utah,1,foreign
+Vegas,vegas,1,foreign
+"Velikiy Novgorod, Russia","velikiy novgorod, russia",1,russia
+"Venice, California","venice, california",1,foreign
+Volgograd,volgograd,1,russia
+WA,wa,1,foreign
+"Weeki Wachee, Florida","weeki wachee, florida",1,foreign
+"Whitehall, Ohio","whitehall, ohio",1,foreign
+"Wichita, KS","wichita, ks",1,foreign
+"Winchester, Virginia","winchester, virginia",1,foreign
+"Wisconsin, USA","wisconsin, usa",1,foreign
+ZM,zm,1,unknown
+"Zarqa, Jordan","zarqa, jordan",1,foreign
+alabama,alabama,1,foreign
+arkansas,arkansas,1,foreign
+belgorod,belgorod,1,russia
+brooklyn,brooklyn,1,foreign
+cleveland / ohio,cleveland / ohio,1,foreign
+cанкт-петербург,cанкт-петербург,1,unknown
+dreamland,dreamland,1,unknown
+garage ,garage,1,unknown
+hood,hood,1,unknown
+italia,italia,1,foreign
+jacksonville,jacksonville,1,foreign
+katamandu,katamandu,1,unknown
+los angeles,los angeles,1,foreign
+moscow,moscow,1,moscow
+moscow city,moscow city,1,moscow
+mother America,mother america,1,unknown
+novgorod,novgorod,1,russia
+nyc,nyc,1,foreign
+piter,piter,1,russia
+portland,portland,1,foreign
+russia,russia,1,russia
+saint P.,saint p.,1,unknown
+saint p.,saint p.,1,unknown
+saint-petersburg,saint-petersburg,1,unknown
+sin city,sin city,1,unknown
+st.petersburg,st.petersburg,1,unknown
+st/petersburg,st/petersburg,1,unknown
+syria,syria,1,foreign
+"temple hills, md","temple hills, md",1,foreign
+united states,united states,1,foreign
+us,us,1,foreign
+usa,usa,1,foreign
+utah,utah,1,foreign
+vladik,vladik,1,russia
+Ё-бург,ё-бург,1,unknown
+Адлер,адлер,1,russia
+Артем ,артем,1,russia
+"Архангельск, Россия","архангельск, россия",1,russia
+"Барнаул, Россия","барнаул, россия",1,russia
+Башкартостан,башкартостан,1,unknown
+Беларусь,беларусь,1,foreign
+Бутово,бутово,1,unknown
+Ватноград,ватноград,1,unknown
+Великий Новгород,великий новгород,1,russia
+Вильнюс - Москва,вильнюс - москва,1,unknown
+Витебск,витебск,1,foreign
+Владик ДВФУ,владик двфу,1,unknown
+"Волгоград, Вася!","волгоград, вася!",1,unknown
+"Волгодонск, Россия","волгодонск, россия",1,russia
+"Воронеж, Россия","воронеж, россия",1,russia
+Вся Россия,вся россия,1,unknown
+Грозный,грозный,1,russia
+Дмитров,дмитров,1,russia
+Днепр,днепр,1,foreign
+"Днепр, Украина","днепр, украина",1,foreign
+Донецк,донецк,1,unknown
+"Донецк, Россия","донецк, россия",1,russia
+ЕКБ,екб,1,unknown
+Екатеринбург ,екатеринбург,1,russia
+Екатеринбург...,екатеринбург...,1,unknown
+Елец,елец,1,russia
+Житомир,житомир,1,foreign
+Запорожье,запорожье,1,foreign
+Иваново,иваново,1,unknown
+Иркутск,иркутск,1,russia
+Калининград ,калининград,1,russia
+"Калининград, Россия","калининград, россия",1,russia
+Калуга,калуга,1,russia
+"Калуга, Россия","калуга, россия",1,russia
+Кемерово,кемерово,1,russia
+Кингисепп,кингисепп,1,russia
+Кольский п-в,кольский п-в,1,unknown
+Кострома,кострома,1,russia
+Котлас,котлас,1,russia
+Краснодар ,краснодар,1,russia
+Красноярск ,красноярск,1,russia
+Красти Бургер ,красти бургер,1,unknown
+Кременчуг,кременчуг,1,foreign
+Ленинград,ленинград,1,russia
+Лос-Питербургос,лос-питербургос,1,unknown
+Луга,луга,1,unknown
+Луганск,луганск,1,foreign
+Луцк,луцк,1,foreign
+Люберцы,люберцы,1,russia
+МСКВА,мсква,1,unknown
+Магадан,магадан,1,russia
+Манила,манила,1,foreign
+Мариуполь,мариуполь,1,foreign
+Мечта,мечта,1,unknown
+Мечтовиль,мечтовиль,1,unknown
+Моска,моска,1,unknown
+Москва (СССР - Россия),москва (ссср - россия),1,unknown
+Москва - Лондон,москва - лондон,1,unknown
+Москва - Самара,москва - самара,1,russia
+Москва - столица,москва - столица,1,unknown
+Москва Белокаменная,москва белокаменная,1,unknown
+Москва Златоглавая ,москва златоглавая,1,unknown
+Москва♥,москва♥,1,moscow
+Москоу-сити,москоу-сити,1,unknown
+Мінск,мінск,1,foreign
+"Набережные Челны, Россия","набережные челны, россия",1,russia
+Нижний Новогород,нижний новогород,1,unknown
+Новгород - СПб,новгород - спб,1,russia
+"Новокузнецк, Россия","новокузнецк, россия",1,russia
+Новосибирск ,новосибирск,1,russia
+Нягань,нягань,1,russia
+Одесса,одесса,1,foreign
+Одинцово,одинцово,1,russia
+Орел,орел,1,russia
+ПЕТЕРБУРГ,петербург,1,russia
+Пенза,пенза,1,russia
+Перово,перово,1,unknown
+Подольск,подольск,1,unknown
+Покровское,покровское,1,unknown
+Потсдам,потсдам,1,foreign
+Прага,прага,1,foreign
+Пушкин,пушкин,1,russia
+"Пушкин, Санкт-Петербург","пушкин, санкт-петербург",1,russia
+Пушкино,пушкино,1,unknown
+Пхеньян,пхеньян,1,foreign
+Пятигорск,пятигорск,1,russia
+Работа)),работа)),1,unknown
+Раша,раша,1,unknown
+Россия Санкт-Петербург,россия санкт-петербург,1,unknown
+"Россия, Казань","россия, казань",1,russia
+"Россия, Москва","россия, москва",1,moscow
+Ростов-На-Дону,ростов-на-дону,1,russia
+Ростов-на-Дону,ростов-на-дону,1,russia
+Рязань,рязань,1,russia
+С-Пб,с-пб,1,unknown
+С.Петербург,с.петербург,1,unknown
+СПБГПУ,спбгпу,1,unknown
+Самара,самара,1,russia
+Санкт-Петербург ,санкт-петербург,1,russia
+Санкт-петербург,санкт-петербург,1,russia
+Саранск,саранск,1,russia
+Саратов ))),саратов ))),1,unknown
+Саров,саров,1,russia
+Северная столица,северная столица,1,unknown
+"Сестрорецк, Россия","сестрорецк, россия",1,russia
+Сибирь матушка,сибирь матушка,1,unknown
+Смоленск,смоленск,1,russia
+Сочи ,сочи,1,russia
+Спб,спб,1,russia
+Сраратов,сраратов,1,unknown
+Стамбул,стамбул,1,foreign
+Стокгольм,стокгольм,1,foreign
+Таллин ,таллин,1,foreign
+"Таллин, Санкт-Петербург","таллин, санкт-петербург",1,unknown
+Тамань,тамань,1,unknown
+Ташла,ташла,1,unknown
+Тверское подворье,тверское подворье,1,unknown
+Томск,томск,1,russia
+Третий Рим,третий рим,1,unknown
+"Туапсе, Москва","туапсе, москва",1,russia
+Тува,тува,1,unknown
+Ульяновск,ульяновск,1,russia
+"Хабаровск, Россия","хабаровск, россия",1,russia
+Ханты-Мансийск,ханты-мансийск,1,russia
+ЦАО,цао,1,unknown
+"Чебоксары, Россия","чебоксары, россия",1,russia
+Челны,челны,1,unknown
+Челябинск ,челябинск,1,russia
+Черемухи,черемухи,1,unknown
+"Чеченская республика, Россия","чеченская республика, россия",1,russia
+Чита,чита,1,unknown
+Я везде,я везде,1,unknown
+Ярославль ,ярославль,1,russia
+"Ярославль, Россия","ярославль, россия",1,russia
+амфетаминовая столица,амфетаминовая столица,1,unknown
+баку,баку,1,foreign
+днищний дновгород,днищний дновгород,1,unknown
+екб,екб,1,unknown
+мой мир,мой мир,1,unknown
+новгород,новгород,1,russia
+новосибирск,новосибирск,1,russia
+ростов-я-тону,ростов-я-тону,1,unknown
+сейчас орел,сейчас орел,1,unknown
+"сжигай толерантный рай,слышишь","сжигай толерантный рай,слышишь",1,unknown
+ул. Ленина,ул. ленина,1,unknown
+уфа,уфа,1,russia
+хогвортс,хогвортс,1,unknown
+ширкино,ширкино,1,unknown
+الأردن,الأردن,1,foreign
+الدمام,الدمام,1,foreign
+الدولة الإسلامية,الدولة الإسلامية,1,unknown
+المملكة الأردنية الهاشمية,المملكة الأردنية الهاشمية,1,unknown
+بيروت,بيروت,1,foreign
+عمان,عمان,1,foreign
+مصر,مصر,1,foreign
+★москва,★москва,1,moscow
+☼Новосибчик☼,☼новосибчик☼,1,unknown
+♠Питер♠,♠питер♠,1,russia
+✴Новгород✴,✴новгород✴,1,russia
