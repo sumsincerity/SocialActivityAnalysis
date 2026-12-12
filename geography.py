@@ -1,100 +1,101 @@
-import re
-import unicodedata
-from collections import defaultdict
 
-from geonamescache import GeonamesCache
+MOSCOW = {
+    "moscow", "moscow city", "moscow, russia", "moscow-city", "msk", "russia, moscow", "мsk",
+    "москва", "москва, россия", "москва♥", "мск", "россия, москва", "★москва",
+}
 
+RUSSIA = {
+    "adler", "belgorod", "chelyabinsk, russia", "crimea, russia", "ekaterinburg, russia",
+    "irkutsk", "krasnoyarsk", "krasnoyarsk, russia", "murmansk, russia",
+    "nizhniy novgorod, russia", "novgorod", "omsk, russia", "penza", "perm, russia", "piter",
+    "republic of chechnya, russia", "rostov-na-donu, russia", "russia",
+    "saint petersburg, russia", "spb", "stavropol, russia", "tomsk", "ufa, russia",
+    "velikiy novgorod, russia", "vladik", "volgograd", "адлер", "артем", "архангельск",
+    "архангельск, россия", "барнаул, россия", "белгород", "брянск", "великий новгород",
+    "волгоград", "волгоград, россия", "волгодонск, россия", "вологда", "воронеж",
+    "воронеж, россия", "выборг", "грозный", "дмитров", "донецк, россия", "екатеринбург", "елец",
+    "иркутск", "казань", "калининград", "калининград, россия", "калуга", "калуга, россия",
+    "кемерово", "кингисепп", "киров", "коломна", "кострома", "котлас", "краснодар", "красноярск",
+    "кронштадт", "курск", "ленинград", "липецк", "люберцы", "магадан", "москва - самара",
+    "мурманск", "набережные челны, россия", "нижний новгород", "новгород", "новгород - спб",
+    "новокузнецк, россия", "новосибирск", "новосибирск, россия", "нягань", "одинцово", "омск",
+    "омск, россия", "орел", "пенза", "пермь", "петербург", "петроград", "петрозаводск", "питер",
+    "псков", "пушкин", "пушкин, санкт-петербург", "пятигорск", "российская федерация", "россия",
+    "россия, казань", "ростов", "ростов-на-дону", "ростов-на-дону, россия", "рф", "рязань",
+    "самара", "санкт-петербург", "санкт-петербург, россия", "саранск", "саратов", "саров",
+    "серпухов", "сестрорецк, россия", "смоленск", "сочи", "сочи, россия", "спб", "тверь",
+    "тольятти", "томск", "туапсе, москва", "тула", "тула, россия", "ульяновск", "уфа",
+    "хабаровск", "хабаровск, россия", "ханты-мансийск", "чебоксары", "чебоксары, россия",
+    "челябинск", "чеченская республика, россия", "ярославль", "ярославль, россия", "♠питер♠",
+    "✴новгород✴",
+}
 
-MOSCOW = {"москва", "moscow", "мск", "msk", "мsk", "moscow city", "moscow-city"}
-MOSCOW_ID = 524901
-SEPARATE_PLACES = re.compile(r"[;/–—]|\s+-\s+")
+FOREIGN = {
+    "al", "alabama", "alaska", "albuquerque", "albuquerque, nm", "aleppo", "amman", "arizona",
+    "arizona, usa", "arkansas", "atl", "atl, ga", "atlanta", "atlanta, ga", "atlanta, georgia",
+    "aurora, illinois", "austin", "austin, tx", "az", "az-zarqa", "baldwinsville, new york",
+    "baltimore", "baltimore, md", "baton rouge, la", "beirut", "berlin, deutschland",
+    "birmingham", "bloomfield hills, michigan", "boston", "boston, ma", "boston, usa",
+    "bremen, deutschland", "bronx, ny", "brookhaven, ga", "brooklyn", "brooklyn, ny",
+    "brunswick, me, usa", "brussel, belgië", "buffalo", "ca", "cairo, egypt", "california",
+    "california, usa", "camden, nj", "ch", "charleston, sc", "chester, pa", "chicago",
+    "chicago, il", "cincinnati", "cincinnati, oh", "city of cleveland, usa",
+    "city of phoenix, arizona", "city of san antonio, tx", "cleve", "cleveland / ohio",
+    "cleveland, oh", "colorado", "columbia, sc", "columbus, ohio", "coventry", "dallas",
+    "dallas, texas", "dallas, tx", "damascus", "delaware, usa", "denver, co", "destin, florida",
+    "detroit", "detroit, michigan", "deutschland", "douglas, united states", "downtown, atlanta",
+    "druid hills, ga", "düsseldorf, deutschland", "east aurora, new york", "egypt",
+    "el paso, texas", "eldorado at santa fe, nm, usa", "erfurt, deutschland", "españa",
+    "estados unidos", "ferguson, mo", "flint, mi", "florida", "florida, usa",
+    "fowler, california", "france", "frankfurt am main, deutschland", "garden city, ny",
+    "georgia", "georgia, usa", "germany", "greece", "green village, oh, usa", "greensboro",
+    "grove city, ohio", "guanica zona urbana, pr, usa", "hamburg, deutschland",
+    "hessen, deutschland", "hollywood", "houston", "houston, tx", "id", "indianapolis, usa",
+    "italia", "italy", "jackson", "jackson, ms", "jacksonville", "jersey",
+    "johnson city, new york", "kansas", "kansas city, mo", "kansas, usa", "kn", "kuwait",
+    "köln, deutschland", "la", "la junta, colorado", "lafayette, la", "las vegas", "lebanon",
+    "liverpool", "london", "london, england", "london, uk", "los alamos", "los angeles",
+    "los angeles, ca", "los gatos, california", "louisiana", "louisville", "lyon", "macon, ga",
+    "madison", "magdeburg, deutschland", "man", "manama, bahrain", "manchester", "manhattan, ny",
+    "memphis", "memphis, tn", "mesa", "mexico", "miami", "miami, fl", "miami, usa", "michigan",
+    "milford, ohio", "millville village, oh, usa", "milwaukee, wi", "minneapolis, mn",
+    "minnesota", "missouri, usa", "mn", "mohnton, pa", "montana", "montgomery",
+    "montgomery, ohio", "nashville", "nebraska, usa", "nevada", "new - york", "new hampshire",
+    "new haven", "new jersey", "new jersey, usa", "new orleans", "new orleans, la", "new york",
+    "new york city", "new york, ny", "new york, usa", "new-york", "newark, nj", "newcastle",
+    "newport", "nh", "nj", "nm", "north carolina", "north dakota", "north port, fl", "ny", "nyc",
+    "oakland, ca", "oh", "ohio", "ohio, usa", "oklahoma", "oklahoma city", "oklahoma, pa",
+    "oklahoma, usa", "old bridge, new jersey", "orlando", "orlando, fl", "ostin", "paris",
+    "paris, france", "pennsylvania", "philadelphia", "philadelphia, pa", "philly", "phoenix",
+    "pittsburgh", "pittsburgh, pa", "pittsburgh, us", "poland", "portland", "queens, ny",
+    "raleigh, north carolina", "rancho rinconada, ca, usa", "redwood city, california",
+    "rhode island", "richmond, va", "riverside", "rostock, deutschland",
+    "saarbrücken, deutschland", "salem, massachusetts", "salt lake city", "san diego",
+    "san diego, ca", "san diego, united states", "san francisco", "san francisco, ca",
+    "santa barbara, california", "santa monica", "seattle", "seattle, wa", "sf",
+    "south carolina, usa", "st louis, mo", "stanwood city, wa, usa", "stonewall, tx",
+    "stuttgart, deutschland", "syria", "tallahassee", "temple hills, md", "tennessee, usa",
+    "texas", "texas, usa", "the big apple", "the us", "tn", "troy, alabama", "u.s.a", "uk",
+    "united kingdom", "united states", "us", "usa", "usa, atlanta", "usa, fl", "utah", "vegas",
+    "venice, california", "wa", "washington", "washington, d.c.", "washington, dc",
+    "weeki wachee, florida", "whitehall, ohio", "wichita, ks", "winchester, virginia",
+    "wisconsin, usa", "zarqa, jordan", "баку", "беларусь", "витебск", "днепр", "днепр, украина",
+    "житомир", "запорожье", "киев", "київ", "кременчуг", "луганск", "луцк", "манила", "мариуполь",
+    "мінск", "одесса", "потсдам", "прага", "пхеньян", "севастополь", "симферополь", "стамбул",
+    "стокгольм", "таллин", "украина", "الأردن", "الدمام", "العراق", "اللاذقية", "بيروت", "حلب",
+    "حماة", "حمص", "دمشق", "سوريا", "عمان", "لبنان", "مصر",
+}
 
 
 def normalize(text):
     return " ".join(text.casefold().split())
 
 
-def place_parts(location):
-    location = re.sub(r"(?<!\w)new\s*-\s*york(?!\w)", "new-york", location)
-    for place in SEPARATE_PLACES.split(location):
-        parts = []
-        for raw in place.split(","):
-            part = raw.strip()
-            symbols = "".join(ch for ch in part if unicodedata.category(ch).startswith("S"))
-            part = part.strip(symbols + " \ufe0e\ufe0f")
-            if part:
-                parts.append(part)
-        if parts:
-            yield parts
-
-
-def country_names(spark, gazetteer):
-    names = {normalize(row["name"]): code for code, row in gazetteer.get_countries().items()}
-    locale = spark.sparkContext._jvm.java.util.Locale
-    languages = [locale.forLanguageTag(tag) for tag in ("en", "ru", "es", "de", "it", "ar", "uk", "nl")]
-    for code in locale.getISOCountries():
-        country = locale.forLanguageTag("und-" + code)
-        for lang in languages:
-            names[normalize(country.getDisplayCountry(lang))] = code
-    for code, aliases in {
-        "RU": ("рф", "ru", "rus", "российская федерация", "russian federation"),
-        "US": ("сша", "us", "usa", "u.s.a", "u.s.a.", "the us"),
-        "GB": ("uk", "england"),
-    }.items():
-        names.update(dict.fromkeys(aliases, code))
-    return names
-
-
-def combine(groups):
-    if not groups or "unknown" in groups:
-        return "unknown"
-    if groups == {"moscow", "russia"}:
+def get_region(location):
+    if location in MOSCOW:
+        return "moscow"
+    if location in RUSSIA:
         return "russia"
-    return next(iter(groups)) if len(groups) == 1 else "unknown"
-
-
-class LocationResolver:
-    def __init__(self, spark, locations):
-        gazetteer = GeonamesCache(min_city_population=15000)
-        self.countries = country_names(spark, gazetteer)
-        states = gazetteer.get_us_states()
-        self.states = {code.lower() for code in states} | {normalize(s["name"]) for s in states.values()}
-
-        terms = {part for location in locations for parts in place_parts(location) for part in parts}
-        self.cities = defaultdict(set)
-        for city in gazetteer.get_cities().values():
-            code = "moscow" if city["geonameid"] == MOSCOW_ID else city["countrycode"]
-            for name in (city["name"], *city["alternatenames"]):
-                key = normalize(name)
-                if key in terms:
-                    self.cities[key].add(code)
-
-    def resolve(self, location):
-        return combine({self._place(parts) for parts in place_parts(location)})
-
-    def _place(self, parts):
-        countries = {self.countries[p] for p in parts if p in self.countries}
-        if countries:
-            if "RU" not in countries:
-                return "foreign"
-            if len(countries) > 1:
-                return "unknown"
-            other = [p for p in parts if p not in self.countries]
-            if other and all(p in MOSCOW or "moscow" in self.cities[p] for p in other):
-                return "moscow"
-            return "russia"
-
-        if len(parts) == 2 and parts[1] in self.states:
-            candidates = self.cities[parts[0]]
-            return "foreign" if not candidates or "US" in candidates else "unknown"
-        return combine({self._part_region(part) for part in parts})
-
-    def _part_region(self, part):
-        if part in MOSCOW:
-            return "moscow"
-        if part in {"новгород", "novgorod", "петербург", "петербруг"}:
-            return "russia"
-        if part == "new-york" or part in self.states:
-            return "foreign"
-        regions = {"RU": "russia", "moscow": "moscow"}
-        return combine({regions.get(code, "foreign") for code in self.cities[part]})
+    if location in FOREIGN:
+        return "foreign"
+    return "unknown"

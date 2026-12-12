@@ -15,7 +15,7 @@ RUN echo 'from pyspark.sql import SparkSession; s = SparkSession.builder.getOrCr
 
 FROM runtime
 
-RUN pip install --no-cache-dir numpy==1.26.4 geonamescache==3.0.2
+RUN pip install --no-cache-dir numpy==1.26.4
 
 COPY analysis.py geography.py ./
 

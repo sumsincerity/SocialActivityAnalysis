@@ -5,7 +5,7 @@ from pathlib import Path
 from graphframes import GraphFrame
 from pyspark.sql import SparkSession
 
-from geography import LocationResolver, normalize
+from geography import get_region, normalize
 
 
 def read_csv(spark, path):
@@ -16,13 +16,12 @@ def load_profiles(spark):
     users = read_csv(spark, "tweets/ira_users_csv_hashed")
     rows = users.select("userid", "user_reported_location").collect()
     counts = Counter(location or "" for uid, location in rows)
-    resolver = LocationResolver(spark, {normalize(raw) for raw in counts})
 
     regions = {}
     audit = [("raw_location", "location", "profiles", "region")]
     for raw in sorted(counts, key=lambda name: (-counts[name], name)):
         location = normalize(raw)
-        regions[raw] = resolver.resolve(location)
+        regions[raw] = get_region(location)
         audit.append((raw, location, counts[raw], regions[raw]))
 
     profiles = [(uid, regions[raw or ""]) for uid, raw in rows]
