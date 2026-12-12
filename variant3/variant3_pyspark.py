@@ -110,9 +110,14 @@ def main():
         ).first()
         print(f"n={percent}%, m={args.m}")
         print(f"RDD и SparkSQL совпали. Авторов в расчёте — {summary.authors}, твитов — {summary.tweets}.")
+        print("В каждой разности EXCEPT ALL по 0 строк.")
         print(f"Подходящих авторов — {matching_authors}.")
         if matching_authors:
-            sql_result.where("matches").drop("matches").orderBy("userid").show(20, truncate=False)
+            columns = ["userid", "tweet_count", "tweets_at_least_m"]
+            rdd_rows = rdd_result.where("matches").selectExpr("'RDD' AS method", *columns)
+            sql_rows = sql_result.where("matches").selectExpr("'SparkSQL' AS method", *columns)
+            comparison = rdd_rows.unionByName(sql_rows)
+            comparison.orderBy("userid", "method").show(40, truncate=False)
 
 
 if __name__ == "__main__":
