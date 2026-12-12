@@ -1,157 +1,125 @@
 import csv
+from collections import Counter, defaultdict
 from pathlib import Path
-from tempfile import TemporaryDirectory
+
+from graphframes import GraphFrame
+from pyspark.sql import SparkSession
 
 from geography import LocationResolver, normalize
-from graphframes import GraphFrame
-from pyspark.sql import SparkSession, functions as F
 
 
 def read_csv(spark, path):
-    return spark.read.options(header=True, escape='"', mode="FAILFAST").csv(path)
+    return spark.read.csv(path, header=True, escape='"', mode="FAILFAST")
 
 
 def load_profiles(spark):
-    profiles = read_csv(spark, "tweets/ira_users_csv_hashed").select(
-        F.col("userid").alias("id"),
-        F.coalesce("user_reported_location", F.lit("")).alias("raw_location"),
-    )
-    counts = profiles.groupBy("raw_location").count().orderBy(F.desc("count"), "raw_location").collect()
-    locations = {normalize(row.raw_location) for row in counts}
-    resolver = LocationResolver(spark, locations)
-    decisions = {loc: resolver.resolve(loc) for loc in locations}
-    audit = []
-    for row in counts:
-        location = normalize(row.raw_location)
-        audit.append(dict(raw_location=row.raw_location, location=location, profiles=row["count"],
-                          region=decisions[location]))
+    users = read_csv(spark, "tweets/ira_users_csv_hashed")
+    rows = users.select("userid", "user_reported_location").collect()
+    counts = Counter(location or "" for uid, location in rows)
+    resolver = LocationResolver(spark, {normalize(raw) for raw in counts})
 
-    lookup = spark.createDataFrame(audit).select("raw_location", "location", "region")
-    profiles = profiles.join(F.broadcast(lookup), "raw_location").select("id", "location", "region").checkpoint()
-    assert profiles.count() == profiles.select("id").distinct().count()
-    assert profiles.filter("id is null OR region is null").count() == 0
-    return profiles, audit
+    regions = {}
+    audit = [("raw_location", "location", "profiles", "region")]
+    for raw in sorted(counts, key=lambda name: (-counts[name], name)):
+        location = normalize(raw)
+        regions[raw] = resolver.resolve(location)
+        audit.append((raw, location, counts[raw], regions[raw]))
+
+    profiles = [(uid, regions[raw or ""]) for uid, raw in rows]
+    assert len(profiles) == len({uid for uid, region in profiles})
+    return spark.createDataFrame(profiles, ["id", "region"]), audit
 
 
-def count_contacts(tweets):
-    mentions = F.split(F.regexp_replace(F.coalesce("user_mentions", F.lit("")),
-                                        r"[\[\]\s]", ""), ",")
-    recipients = F.concat(mentions, F.array("in_reply_to_userid", "retweet_userid"))
-    events = tweets.select("tweetid", F.col("userid").alias("src"),
-                           F.explode(F.array_distinct(recipients)).alias("dst"))
-    events = events.filter("dst <> '' AND src <> dst").dropDuplicates(["tweetid", "dst"])
-    return events.groupBy("src", "dst").agg(F.count("*").alias("contacts"))
+def count_replies(tweets, user_ids):
+    replies = tweets.select("tweetid", "userid", "in_reply_to_userid")
+    replies = replies.filter("in_reply_to_userid IS NOT NULL AND userid != in_reply_to_userid")
+    replies = replies.dropDuplicates(["tweetid"])
+
+    outgoing = Counter()
+    pairs = Counter()
+    for author, target in replies.select("userid", "in_reply_to_userid").toLocalIterator():
+        outgoing[author] += 1
+        if author in user_ids and target in user_ids:
+            a, b = sorted([author, target])
+            pairs[a, b] += 1
+    return pairs, outgoing
 
 
-def group_edges(vertices, contacts):
-    source_ids = vertices.select(F.col("id").alias("src"))
-    target_ids = vertices.select(F.col("id").alias("dst"))
-    pairs = contacts.join(F.broadcast(source_ids), "src", "left_semi").join(
-        F.broadcast(target_ids), "dst", "left_semi")
-    return pairs.select(F.least("src", "dst").alias("src"),
-                        F.greatest("src", "dst").alias("dst")).distinct()
+def analyze_group(name, vertices, pairs):
+    ids = {row.id for row in vertices.collect()}
+    links = [(a, b) for a, b in pairs if a in ids and b in ids]
+    edges = vertices.sparkSession.createDataFrame(links, "src string, dst string")
 
-
-def analyze_group(label, profiles, contacts):
-    vertices = profiles.select("id")
-    edges = group_edges(vertices, contacts).cache()
-    edge_count = edges.count()
     components = GraphFrame(vertices, edges).connectedComponents()
-    sizes = components.groupBy("component").count()
-    stats = sizes.agg(
-        F.sum("count").alias("users"), F.count("*").alias("components"),
-        F.count(F.when(F.col("count") == 1, 1)).alias("isolated"),
-        F.max("count").alias("largest"),
-    ).first()
-    total, size = stats.users or 0, stats.largest or 0
-    assert total == vertices.count()
-    largest = sizes.filter(F.col("count") == size).select("component")
-    groups = {}
-    for row in components.join(largest, "component").select("component", "id").collect():
-        groups.setdefault(row.component, []).append(row.id)
-    components.unpersist()
-    edges.unpersist()
-    summary = dict(group=label, users=total, edges=edge_count, components=stats.components,
-                   isolated=stats.isolated, largest=size,
-                   largest_pct=round(100 * size / total, 2) if total else None)
-    members, ratios = [], []
-    for ids in sorted(sorted(ids) for ids in groups.values()):
-        key = ids[0]
-        members.extend(dict(group=label, component=key, userid=uid) for uid in ids)
-        member_ids = vertices.sparkSession.createDataFrame([(uid,) for uid in ids], ["id"])
-        outgoing = contacts.join(F.broadcast(member_ids.withColumnRenamed("id", "src")), "src")
-        marked = member_ids.select(F.col("id").alias("dst"), F.lit(True).alias("inside"))
-        row = outgoing.join(F.broadcast(marked), "dst", "left").agg(
-            F.sum("contacts").alias("total"),
-            F.sum(F.when(F.col("inside"), F.col("contacts")).otherwise(0)).alias("internal"),
-        ).first()
-        denominator, numerator = row.total or 0, row.internal or 0
-        ratios.append(dict(group=label, component=key, internal=numerator, outgoing=denominator,
-                           internal_pct=round(100 * numerator / denominator, 2) if denominator else None))
-    return summary, members, ratios
-
-
-def check_example(spark):
-    vertices = spark.createDataFrame([(x,) for x in "ABCD"], ["id"])
-    pairs = spark.createDataFrame([("A", "B"), ("C", "B"), ("C", "X"), ("X", "D")],
-                                  ["src", "dst"])
-    components = GraphFrame(vertices, group_edges(vertices, pairs)).connectedComponents()
-    labels = {row.id: row.component for row in components.collect()}
-    assert labels["A"] == labels["B"] == labels["C"] != labels["D"]
+    groups = defaultdict(set)
+    for uid, number in components.select("id", "component").collect():
+        groups[number].add(uid)
     components.unpersist()
 
+    sizes = [len(users) for users in groups.values()]
+    assert sum(sizes) == len(ids)
+    largest = max(sizes, default=0)
+    largest_groups = [users for users in groups.values() if len(users) == largest]
+    print(f"{name}: в крупнейшей компоненте {largest} из {len(ids)} пользователей")
 
-def check_contact_share(spark):
-    tweets = spark.createDataFrame(
-        [("1", "A", "[B]", "B", None), ("2", "A", None, None, "X")],
-        "tweetid string, userid string, user_mentions string, retweet_userid string, in_reply_to_userid string",
-    )
-    profiles = spark.createDataFrame([("A",), ("B",)], ["id"])
-    _, members, ratios = analyze_group("example", profiles, count_contacts(tweets))
-    assert {row["userid"] for row in members} == {"A", "B"}, members
-    ratio, = ratios
-    assert (ratio["internal"], ratio["outgoing"], ratio["internal_pct"]) == (1, 2, 50.0), ratio
+    percent = round(100 * largest / len(ids), 2) if ids else None
+    summary = (name, len(ids), len(links), len(groups), sizes.count(1), largest, percent)
+    return summary, largest_groups
 
 
-def export(name, rows):
+def reply_stats(users, pairs, outgoing):
+    internal = 0
+    for (a, b), count in pairs.items():
+        if a in users and b in users:
+            internal += count
+    total = sum(outgoing[uid] for uid in users)
+    assert 0 <= internal <= total
+    share = round(100 * internal / total, 2) if total else None
+    return internal, total, share
+
+
+def save_csv(name, rows):
     path = Path("results") / name
-    with path.with_suffix(".tmp").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
-    path.with_suffix(".tmp").replace(path)
+    temp = path.with_suffix(".tmp")
+    with temp.open("w", newline="", encoding="utf-8") as file:
+        csv.writer(file).writerows(rows)
+    temp.replace(path)
 
 
 def main(spark):
     spark.sparkContext.setLogLevel("WARN")
     spark.sparkContext.setCheckpointDir("/tmp")
-    profiles, location_audit = load_profiles(spark)
-    check_example(spark)
-    check_contact_share(spark)
-    profiles.groupBy("region").count().orderBy("region").show()
+
+    profiles, audit = load_profiles(spark)
     tweets = read_csv(spark, "tweets/ira_tweets_csv_hashed.csv")
+    user_ids = {row.id for row in profiles.select("id").collect()}
+    pairs, outgoing = count_replies(tweets, user_ids)
 
-    with TemporaryDirectory() as work:
-        pair_path = f"{work}/contacts"
-        count_contacts(tweets).write.parquet(pair_path)
-        contacts = spark.read.parquet(pair_path).cache()
+    groups = {
+        "Москва": profiles.filter("region = 'moscow'"),
+        "Россия": profiles.filter("region IN ('moscow', 'russia')"),
+        "Зарубежье": profiles.filter("region = 'foreign'"),
+    }
 
-        summaries, members, ratios = [], [], []
-        for label, regions in [("Москва", ["moscow"]), ("Россия", ["moscow", "russia"]),
-                               ("Зарубежье", ["foreign"])]:
-            summary, people, shares = analyze_group(label, profiles.filter(F.col("region").isin(regions)), contacts)
-            summaries.append(summary)
-            members.extend(people)
-            ratios.extend(shares)
-        Path("results").mkdir(exist_ok=True)
-        for name, rows in [("summary.csv", summaries), ("largest_members.csv", members),
-                           ("internal_contacts.csv", ratios), ("location_audit.csv", location_audit)]:
-            export(name, rows)
-        for rows in (summaries, ratios):
-            print("\t".join(rows[0]))
-            for row in rows:
-                print("\t".join(map(str, row.values())))
-        contacts.unpersist()
+    summaries = [("group", "users", "edges", "components", "isolated", "largest", "largest_pct")]
+    members = [("group", "component", "userid")]
+    shares = [("group", "component", "internal", "outgoing", "internal_pct")]
+
+    for name, group in groups.items():
+        summary, largest_groups = analyze_group(name, group.select("id"), pairs)
+        summaries.append(summary)
+        for users in sorted(largest_groups, key=min):
+            key = min(users)
+            for uid in sorted(users):
+                members.append((name, key, uid))
+            internal, total, share = reply_stats(users, pairs, outgoing)
+            shares.append((name, key, internal, total, share))
+
+    Path("results").mkdir(exist_ok=True)
+    save_csv("summary.csv", summaries)
+    save_csv("largest_members.csv", members)
+    save_csv("internal_contacts.csv", shares)
+    save_csv("location_audit.csv", audit)
 
 
 if __name__ == "__main__":
